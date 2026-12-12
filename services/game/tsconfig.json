@@ -5,8 +5,8 @@
 			"@db/*": [
 				"./db/*"
 			],
-			"@core/*": [
-				"./core/*"
+			"@sim": [
+				"../../packages/sim/src/index.ts"
 			],
 			"@utils/*": [
 				"./utils/*"

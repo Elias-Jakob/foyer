@@ -326,6 +326,7 @@ services:
       context: ./services/game
       additional_contexts:
         shared: ./docker
+        sim: ./packages/sim
     image: game
     environment:
       DATABASE_URL: postgres://${GAME_DB_USER}:<secret:game_db_password>@game-db:5432/${GAME_DB_NAME}
@@ -363,6 +364,7 @@ services:
       context: ./services/game
       additional_contexts:
         shared: ./docker
+        sim: ./packages/sim
     image: game_dev
     environment:
       DATABASE_URL: postgresql://${GAME_DB_USER}:<secret:game_db_password>@game-db:5432/${GAME_DB_NAME}
@@ -376,8 +378,11 @@ services:
     ports:
       - "127.0.0.1:8000:8000"
     volumes:
-      - ./services/game:/app
-      - game_node_modules:/app/node_modules
+      - ./services/game:/app/services/game
+      - game_node_modules:/app/services/game/node_modules
+      # Simulation package, mounted for hot reload; its node_modules stay in the image's volume.
+      - ./packages/sim:/app/packages/sim
+      - sim_node_modules:/app/packages/sim/node_modules
     security_opt:
       - no-new-privileges:true
     # Publishing a port needs a non-internal network, hence edge next to backend.
@@ -536,6 +541,8 @@ volumes:
   avatars:
     driver: local
   game_node_modules:
+    driver: local
+  sim_node_modules:
     driver: local
   web_tester_node_modules:
     driver: local

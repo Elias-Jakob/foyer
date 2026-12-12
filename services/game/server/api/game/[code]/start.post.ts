@@ -5,7 +5,7 @@ import { eq, and, sql } from "drizzle-orm";
 import { db, games, companies, rounds, roundResults } from "@utils/db";
 import { publish } from "@utils/redis";
 import type { Game } from "@utils/types";
-import { DEFAULTS } from "@core/params";
+import { DEFAULTS } from "@sim";
 import { getUserId } from "@utils/user";
 
 const validParams = z.object({

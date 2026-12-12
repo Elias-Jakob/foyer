@@ -27,6 +27,7 @@ jobs:
             web/package-lock.json
             services/user/package-lock.json
             services/game/package-lock.json
+            packages/sim/package-lock.json
 
       # VALIDATING AND BUILDING DOCKER IMAGES #
       - name: Validate Docker Compose configuration
@@ -46,6 +47,11 @@ jobs:
       - name: Run web tests
         run: npm test
         working-directory: web
+
+      # RUNNING SIMULATION TESTS #
+      - name: Lint, typecheck and test simulation package
+        run: npm ci && npm run lint && npm run typecheck && npm test
+        working-directory: packages/sim
 
       # BUILDING APP PACKAGES #
       - name: Build web application

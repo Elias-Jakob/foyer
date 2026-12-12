@@ -4,7 +4,7 @@ import { and, asc, eq } from "drizzle-orm";
 import { db, companies, rounds, roundResults } from "@utils/db";
 import { getUserId } from "@utils/user";
 import { codeParams, getGameByCode } from "@utils/game";
-import { DEFAULTS } from "@core/params";
+import { DEFAULTS } from "@sim";
 
 /*
  * Get the KPI history of the calling user's company for every completed round.

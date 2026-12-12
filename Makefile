@@ -150,7 +150,8 @@ clean-cache:
 	docker volume rm \
 		transcendence_web_node_modules \
 		transcendence_user_node_modules \
-		transcendence_game_node_modules 2>/dev/null || true
+		transcendence_game_node_modules \
+		transcendence_sim_node_modules 2>/dev/null || true
 
 # Resetting all data
 reset-all-data:

@@ -1,6 +1,6 @@
-import { DEFAULTS } from "@core/params";
+import { DEFAULTS } from "./params";
 import { mean, sum, max, min, floor } from "mathjs";
-import type { RoundResult, CauseAndEffect } from "@utils/types";
+import type { RoundResult, CauseAndEffect } from "./types";
 
 // a / b, but returns the fallback instead of Infinity/NaN when b is 0
 const div = (a: number, b: number, fallback = 1): number => (b === 0 ? fallback : a / b);

@@ -2,7 +2,7 @@ import { definePlugin } from "nitro";
 import { db, games, rounds, roundResults } from "@utils/db";
 import type { Game, Round, RoundResult } from "@utils/types";
 import { publish } from "@utils/redis";
-import { calcEffects } from "@core/causeAndEffect";
+import { calcEffects } from "@sim";
 import { lte, sql, and, eq } from "drizzle-orm";
 
 type ResultValues = Omit<RoundResult, "id" | "roundId" | "locked" | "lockedAt">;

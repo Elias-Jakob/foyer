@@ -5,32 +5,12 @@ export type Company = typeof companies.$inferSelect;
 export type Round = typeof rounds.$inferSelect;
 export type RoundResult = typeof roundResults.$inferSelect;
 
-export type CauseAndEffect = {
-	companyId: number;
-	// causes
-	nDevelopers: number;
-	nSalespeople: number;
-	nSupport: number;
-	marketing: number;
-	price: number;
-	// saved effects
-	quality: number;
-	customers: number;
-	capital: number;
-	// unsaved effects
-	attr?: number;
-	churn?: number;
-	newCustomers?: number;
-	costOfService?: number;
-	revenue?: number;
-	profit?: number;
-	burn?: number;
-	runway?: number;
+export type { CauseAndEffect } from "@sim";
 
-	valuation?: number;
-	// TODO:
-	// employeeContentment?: number;
-	// productivity?: number;
-};
+// packages/sim keeps its own copy of RoundResult so it imports nothing from Drizzle.
+// These lines fail to compile if the two drift apart.
+type SimRoundResult = import("@sim").RoundResult;
+type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
+export const roundResultMatchesSim: Same<RoundResult, SimRoundResult> = true;
 
 

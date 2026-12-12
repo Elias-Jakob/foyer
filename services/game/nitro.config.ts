@@ -7,7 +7,7 @@ export default defineConfig({
 	serverDir: "./server",
 	alias: {
 		"@db": root("db"),
-		"@core": root("core"),
+		"@sim": root("../../packages/sim/src/index.ts"),
 		"@utils": root("utils"),
 	},
 	plugins: ["plugins/scheduler.ts"],

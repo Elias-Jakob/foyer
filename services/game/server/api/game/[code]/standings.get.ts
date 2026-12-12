@@ -4,7 +4,7 @@ import { and, asc, eq } from "drizzle-orm";
 import { db, companies, rounds, roundResults } from "@utils/db";
 import { codeParams, getGameByCode } from "@utils/game";
 import { getUserId } from "@utils/user";
-import { DEFAULTS } from "@core/params";
+import { DEFAULTS } from "@sim";
 
 /*
  * Public standings of a running (or finished) game for its players.

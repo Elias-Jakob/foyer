@@ -6,7 +6,7 @@ import { idParams } from "@utils/game";
 import { getUserId } from "@utils/user";
 import { db, companies, roundResults } from "@utils/db";
 import type { Company, RoundResult } from "@utils/types";
-import { DEFAULTS } from "@core/params";
+import { DEFAULTS } from "@sim";
 
 
 export const routerParams = z.object({
